@@ -10,6 +10,8 @@ import pytest
 
 from lume.extractor import extract_tasks
 from lume.llm import DEFAULT_MODEL, ask_model, chat_with_ollama
+from lume.mcp_client import ask_with_mcp
+from lume.schemas import AgentConfig
 from lume.tools import build_local_tools
 
 
@@ -57,3 +59,17 @@ def test_ollama_requests_search_notes_tool_call() -> None:
     tool_calls = response.message.tool_calls or []
     assert len(tool_calls) >= 1
     assert tool_calls[0].function.name == "search_notes"
+
+
+@pytest.mark.ollama
+@pytest.mark.anyio
+async def test_ollama_answers_note_question_via_mcp_stdio() -> None:
+    result = await ask_with_mcp(
+        "Leia a nota reuniao-terca.md e diga quem vai atualizar o relatório de métricas.",
+        notes_dir=Path("notes"),
+        config=AgentConfig(model=DEFAULT_MODEL, temperature=0.0, max_steps=4),
+    )
+
+    assert result.stop_reason == "completed"
+    assert any(entry.name in {"read_note", "search_notes"} for entry in result.trace)
+    assert "ana" in result.answer.lower()

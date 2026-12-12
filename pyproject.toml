@@ -11,6 +11,9 @@ dependencies = [
     "pydantic==2.14.4",
 ]
 
+[project.scripts]
+lume = "lume.cli:main"
+
 [dependency-groups]
 dev = [
     "anyio==4.16.0",

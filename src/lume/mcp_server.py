@@ -1,5 +1,7 @@
 """MCP server exposing Lume's notes operations over stdio (RN09)."""
 
+import argparse
+from collections.abc import Sequence
 from pathlib import Path
 
 from mcp.server import MCPServer
@@ -50,3 +52,25 @@ def create_mcp_server(notes_dir: Path) -> MCPServer:
             raise ToolError(str(exc)) from exc
 
     return server
+
+
+def run_stdio_server(notes_dir: Path) -> None:
+    """Run the MCP notes server over stdio transport (RN09)."""
+    server = create_mcp_server(notes_dir)
+    server.run(transport="stdio")
+
+
+def main(argv: Sequence[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description="Lume MCP notes server over stdio.")
+    parser.add_argument(
+        "--notes-dir",
+        type=Path,
+        default=Path("notes"),
+        help="Path to the Markdown notes directory.",
+    )
+    args = parser.parse_args(argv)
+    run_stdio_server(args.notes_dir)
+
+
+if __name__ == "__main__":
+    main()
