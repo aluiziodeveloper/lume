@@ -18,3 +18,13 @@ class TaskList(BaseModel):
     model_config = ConfigDict(frozen=True)
 
     tasks: list[TaskItem] = Field(default_factory=list)
+
+
+class SearchMatch(BaseModel):
+    """Single matching line returned by search_notes (RN02)."""
+
+    model_config = ConfigDict(frozen=True)
+
+    note: str
+    line_number: int = Field(ge=1)
+    excerpt: str
