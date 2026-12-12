@@ -11,3 +11,7 @@ class NoteAccessError(LumeError):
 
 class ModelUnavailableError(LumeError):
     """Raised when the local Ollama server or model cannot be reached."""
+
+
+class StructuredOutputError(LumeError):
+    """Raised when the model output violates the expected Pydantic schema."""
