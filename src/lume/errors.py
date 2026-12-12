@@ -1,0 +1,9 @@
+"""Domain exceptions for Lume."""
+
+
+class LumeError(Exception):
+    """Base exception for all predictable errors in Lume."""
+
+
+class NoteAccessError(LumeError):
+    """Raised when a note or notes directory cannot be safely accessed."""
